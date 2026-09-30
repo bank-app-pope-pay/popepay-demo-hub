@@ -3,6 +3,6 @@
 - [x] Implement rewards, financial coach, profile preferences, and demo attribution.
 - [x] Add installable offline support and verify the central flow.
 
-- [ ] Make the home status ticker loop smoothly and respect reduced motion.
-- [ ] Finish incomplete payment and rewards interactions without adding backend services.
-- [ ] Verify desktop and mobile frontend flows.
+- [x] Make the home status ticker loop smoothly and respect reduced motion.
+- [x] Fix merchant payment flow and provider defaults without adding backend services.
+- [x] Verify desktop and mobile frontend flows.
