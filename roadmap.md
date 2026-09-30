@@ -1,4 +1,4 @@
-- [ ] Build mobile shell, home feed, transaction history, and persistent demo state.
-- [ ] Implement transfer, airtime, data, electricity, betting, cable, QR, PIN, and receipts.
-- [ ] Implement rewards, financial coach, profile preferences, and demo attribution.
-- [ ] Add installable offline support and verify the central flow.
+- [x] Build mobile shell, home feed, transaction history, and persistent demo state.
+- [x] Implement transfer, airtime, data, electricity, betting, cable, QR, PIN, and receipts.
+- [x] Implement rewards, financial coach, profile preferences, and demo attribution.
+- [x] Add installable offline support and verify the central flow.
