@@ -1,4 +1,4 @@
-export type Tx = { id: string; type: string; title: string; subtitle: string; amount: number; date: string; bank?: string; account?: string; session?: string; token?: string; category?: string };
+export type Tx = { id: string; type: string; title: string; subtitle: string; amount: number; date: string; bank?: string | undefined; account?: string | undefined; session?: string | undefined; token?: string | undefined; category?: string | undefined };
 export type DemoState = { balance: number; savings: number; usd: number; points: number; transactions: Tx[]; lastCheckIn: string; streak: number; spinDate: string; taskClaims: string[]; biometric: boolean; hideOnOpen: boolean; dark: boolean; pin: string; tier: number; notifications: number; dismissedAd: boolean; dismissedTicker: boolean; beneficiaries: { name: string; bank: string; account: string }[] };
 export const seed: DemoState = {
  balance: 284550, savings: 520000, usd: 350, points: 1850, lastCheckIn: '', streak: 0, spinDate: '', taskClaims: [], biometric: false, hideOnOpen: false, dark: false, pin: '1234', tier: 2, notifications: 2, dismissedAd: false, dismissedTicker: false,
