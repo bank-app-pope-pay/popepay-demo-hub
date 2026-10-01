@@ -368,6 +368,30 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      claim_reward: {
+        Args: {
+          p_claim_key: string
+          p_claim_type: string
+          p_metadata?: Json
+          p_points: number
+        }
+        Returns: {
+          claim_key: string
+          claim_type: string
+          claimed_on: string
+          created_at: string
+          id: string
+          metadata: Json
+          points: number
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "reward_claims"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never
