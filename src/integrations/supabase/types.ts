@@ -14,13 +14,384 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      beneficiaries: {
+        Row: {
+          account_number: string
+          bank: string
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          account_number: string
+          bank: string
+          created_at?: string
+          id?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          account_number?: string
+          bank?: string
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          phone: string | null
+          tier: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string | null
+          tier?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string | null
+          tier?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      reward_claims: {
+        Row: {
+          claim_key: string
+          claim_type: string
+          claimed_on: string
+          created_at: string
+          id: string
+          metadata: Json
+          points: number
+          user_id: string
+        }
+        Insert: {
+          claim_key: string
+          claim_type: string
+          claimed_on?: string
+          created_at?: string
+          id?: string
+          metadata?: Json
+          points?: number
+          user_id: string
+        }
+        Update: {
+          claim_key?: string
+          claim_type?: string
+          claimed_on?: string
+          created_at?: string
+          id?: string
+          metadata?: Json
+          points?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      support_tickets: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          priority: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          priority?: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          priority?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      transaction_disputes: {
+        Row: {
+          created_at: string
+          details: string
+          id: string
+          reason: string
+          status: string
+          transaction_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          details: string
+          id?: string
+          reason: string
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          id?: string
+          reason?: string
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          account_number: string | null
+          amount: number
+          category: string | null
+          created_at: string
+          id: string
+          metadata: Json
+          provider: string | null
+          reference: string
+          session_id: string | null
+          subtitle: string
+          title: string
+          token: string | null
+          transaction_type: string
+          user_id: string
+        }
+        Insert: {
+          account_number?: string | null
+          amount: number
+          category?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json
+          provider?: string | null
+          reference: string
+          session_id?: string | null
+          subtitle: string
+          title: string
+          token?: string | null
+          transaction_type: string
+          user_id: string
+        }
+        Update: {
+          account_number?: string | null
+          amount?: number
+          category?: string | null
+          created_at?: string
+          id?: string
+          metadata?: Json
+          provider?: string | null
+          reference?: string
+          session_id?: string | null
+          subtitle?: string
+          title?: string
+          token?: string | null
+          transaction_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_pins: {
+        Row: {
+          created_at: string
+          failed_attempts: number
+          id: string
+          locked_until: string | null
+          pin_hash: string
+          pin_salt: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          failed_attempts?: number
+          id?: string
+          locked_until?: string | null
+          pin_hash: string
+          pin_salt: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          failed_attempts?: number
+          id?: string
+          locked_until?: string | null
+          pin_hash?: string
+          pin_salt?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wallets: {
+        Row: {
+          balance: number
+          created_at: string
+          id: string
+          nuban: string | null
+          points: number
+          provider_name: string
+          savings: number
+          updated_at: string
+          usd: number
+          user_id: string
+        }
+        Insert: {
+          balance?: number
+          created_at?: string
+          id?: string
+          nuban?: string | null
+          points?: number
+          provider_name?: string
+          savings?: number
+          updated_at?: string
+          usd?: number
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          id?: string
+          nuban?: string | null
+          points?: number
+          provider_name?: string
+          savings?: number
+          updated_at?: string
+          usd?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      webauthn_credentials: {
+        Row: {
+          created_at: string
+          credential_id: string
+          device_name: string | null
+          id: string
+          last_used_at: string | null
+          public_key: string
+          sign_count: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          credential_id: string
+          device_name?: string | null
+          id?: string
+          last_used_at?: string | null
+          public_key: string
+          sign_count?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          credential_id?: string
+          device_name?: string | null
+          id?: string
+          last_used_at?: string | null
+          public_key?: string
+          sign_count?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      apply_wallet_transaction: {
+        Args: {
+          p_account_number?: string
+          p_amount: number
+          p_category?: string
+          p_metadata?: Json
+          p_provider?: string
+          p_reference: string
+          p_session_id?: string
+          p_subtitle: string
+          p_title: string
+          p_token?: string
+          p_transaction_type: string
+        }
+        Returns: {
+          account_number: string | null
+          amount: number
+          category: string | null
+          created_at: string
+          id: string
+          metadata: Json
+          provider: string | null
+          reference: string
+          session_id: string | null
+          subtitle: string
+          title: string
+          token: string | null
+          transaction_type: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "transactions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      claim_reward: {
+        Args: {
+          p_claim_key: string
+          p_claim_type: string
+          p_metadata?: Json
+          p_points: number
+        }
+        Returns: {
+          claim_key: string
+          claim_type: string
+          claimed_on: string
+          created_at: string
+          id: string
+          metadata: Json
+          points: number
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "reward_claims"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never
