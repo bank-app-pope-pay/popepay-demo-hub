@@ -135,3 +135,17 @@ export const createSupportTicket = createServerFn({ method: 'POST' })
     if (error) throw error;
     return ticket;
   });
+
+export const saveWebAuthnCredential = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { credentialId: string; publicKey: string; deviceName?: string }) => input)
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from('webauthn_credentials').upsert({
+      user_id: context.userId,
+      credential_id: data.credentialId,
+      public_key: data.publicKey,
+      device_name: data.deviceName ?? 'This device',
+    }, { onConflict: 'credential_id' });
+    if (error) throw error;
+    return { ok: true };
+  });
