@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import type { Json } from '@/integrations/supabase/types';
 
 const paymentSchema = z.object({
   reference: z.string().min(8).max(80),
@@ -63,12 +64,12 @@ export const applyPayment = createServerFn({ method: 'POST' })
       p_title: data.title,
       p_subtitle: data.subtitle,
       p_amount: data.amount,
-      p_provider: data.provider ?? null,
-      p_account_number: data.accountNumber ?? null,
-      p_category: data.category ?? null,
-      p_token: data.token ?? null,
-      p_session_id: data.sessionId ?? null,
-      p_metadata: data.metadata ?? {},
+      p_provider: data.provider ?? undefined,
+      p_account_number: data.accountNumber ?? undefined,
+      p_category: data.category ?? undefined,
+      p_token: data.token ?? undefined,
+      p_session_id: data.sessionId ?? undefined,
+      p_metadata: (data.metadata ?? {}) as Json,
     });
     if (error) throw error;
     const { data: wallet, error: walletError } = await context.supabase
@@ -85,7 +86,7 @@ export const claimReward = createServerFn({ method: 'POST' })
       p_claim_type: data.claimType,
       p_claim_key: data.claimKey,
       p_points: data.points,
-      p_metadata: data.metadata ?? {},
+      p_metadata: (data.metadata ?? {}) as Json,
     });
     if (error) throw error;
     const { data: wallet, error: walletError } = await context.supabase
