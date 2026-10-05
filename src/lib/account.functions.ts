@@ -64,11 +64,11 @@ export const applyPayment = createServerFn({ method: 'POST' })
       p_title: data.title,
       p_subtitle: data.subtitle,
       p_amount: data.amount,
-      p_provider: data.provider ?? undefined,
-      p_account_number: data.accountNumber ?? undefined,
-      p_category: data.category ?? undefined,
-      p_token: data.token ?? undefined,
-      p_session_id: data.sessionId ?? undefined,
+      ...(data.provider ? { p_provider: data.provider } : {}),
+      ...(data.accountNumber ? { p_account_number: data.accountNumber } : {}),
+      ...(data.category ? { p_category: data.category } : {}),
+      ...(data.token ? { p_token: data.token } : {}),
+      ...(data.sessionId ? { p_session_id: data.sessionId } : {}),
       p_metadata: (data.metadata ?? {}) as Json,
     });
     if (error) throw error;
