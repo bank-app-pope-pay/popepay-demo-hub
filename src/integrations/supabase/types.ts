@@ -23,6 +23,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_number: string
           bank: string
@@ -51,6 +52,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -78,17 +80,18 @@ export type Database = {
           claimed_on: string
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           points: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claim_key: string
           claim_type: string
           claimed_on?: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           points?: number
           user_id: string
         }
@@ -98,7 +101,7 @@ export type Database = {
           claimed_on?: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           points?: number
           user_id?: string
         }
@@ -115,6 +118,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -148,6 +152,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details: string
@@ -177,7 +182,7 @@ export type Database = {
           category: string | null
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           provider: string | null
           reference: string
           session_id: string | null
@@ -187,13 +192,14 @@ export type Database = {
           transaction_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           amount: number
           category?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           provider?: string | null
           reference: string
           session_id?: string | null
@@ -209,7 +215,7 @@ export type Database = {
           category?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           provider?: string | null
           reference?: string
           session_id?: string | null
@@ -232,6 +238,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           failed_attempts?: number
@@ -267,6 +274,7 @@ export type Database = {
           usd: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -304,6 +312,7 @@ export type Database = {
           sign_count: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credential_id: string
@@ -351,7 +360,7 @@ export type Database = {
           category: string | null
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           provider: string | null
           reference: string
           session_id: string | null
@@ -381,7 +390,7 @@ export type Database = {
           claimed_on: string
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           points: number
           user_id: string
         }
